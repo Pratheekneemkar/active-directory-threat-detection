@@ -35,10 +35,12 @@ class TemporalSplitTests(unittest.TestCase):
                 if first != second:
                     self.assertFalse(set(partitions[first]) & set(partitions[second]))
         for session in frame["session_id"].unique():
-            indices = {
-                name: frame.iloc[positions].query("session_id == @session")["window_index"]
-                for name, positions in partitions.items()
-            }
+            indices = {}
+            for name, positions in partitions.items():
+                partition = frame.iloc[positions]
+                indices[name] = partition.loc[
+                    partition["session_id"].eq(session), "window_index"
+                ]
             self.assertGreater(indices["validation"].min() - indices["train"].max(), 1)
             self.assertGreater(indices["test"].min() - indices["validation"].max(), 1)
         shuffled = frame.sample(frac=1, random_state=5).reset_index(drop=True)
