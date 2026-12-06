@@ -1,0 +1,271 @@
+{
+  "task": "multiclass",
+  "selected_model": "random_forest_depth8_leaf2",
+  "selection_metric": "validation_macro_f1",
+  "selection_score": 0.2552469917828357,
+  "selection_tie_break": "first candidate in the fixed candidate list",
+  "seed": 42,
+  "feature_columns": [
+    "f_packet_count",
+    "f_byte_count",
+    "f_packets_per_second",
+    "f_bytes_per_second",
+    "f_length_mean",
+    "f_length_std",
+    "f_length_max",
+    "f_iat_mean",
+    "f_iat_std",
+    "f_tcp_count",
+    "f_udp_count",
+    "f_icmp_count",
+    "f_unique_source_count",
+    "f_unique_destination_count",
+    "f_unique_destination_ports",
+    "f_unique_dns_queries",
+    "f_tcp_syn_count",
+    "f_tcp_ack_count",
+    "f_tcp_rst_count",
+    "f_tcp_fin_count",
+    "f_tcp_psh_count",
+    "f_tcp_syn_without_ack_count",
+    "f_dns_port_count",
+    "f_kerberos_port_count",
+    "f_ldap_port_count",
+    "f_smb_port_count",
+    "f_rpc_port_count",
+    "f_http_port_count",
+    "f_dns_decoded_count",
+    "f_kerberos_decoded_count",
+    "f_ldap_decoded_count",
+    "f_smb2_decoded_count"
+  ],
+  "feature_count": 32,
+  "evaluation": "purged chronological 60/20/20 within each session",
+  "gap_windows": 1,
+  "limitation": "Exploratory within-capture temporal evaluation. Capture windows have weak scenario labels, including background traffic. The same recording session appears in training, validation and test; these results do not establish generalization to independent sessions, hosts, users or environments. Collect multiple independent benign and attack runs before making detection claims.",
+  "final_model_fit": "train plus validation; purge and test rows excluded",
+  "final_model_fit_rows": 418,
+  "splits": {
+    "train": {
+      "rows": 318,
+      "class_support": {
+        "ACL_PRIV_ESC": 68,
+        "ASREP_ROASTING": 10,
+        "BENIGN": 67,
+        "KERBEROASTING": 64,
+        "LDAP_ENUM": 48,
+        "NMAP_RECON": 23,
+        "PASSWORD_SPRAY": 18,
+        "SMB_ENUM": 20
+      }
+    },
+    "validation": {
+      "rows": 100,
+      "class_support": {
+        "ACL_PRIV_ESC": 22,
+        "ASREP_ROASTING": 3,
+        "BENIGN": 21,
+        "KERBEROASTING": 21,
+        "LDAP_ENUM": 15,
+        "NMAP_RECON": 7,
+        "PASSWORD_SPRAY": 5,
+        "SMB_ENUM": 6
+      }
+    },
+    "test": {
+      "rows": 103,
+      "class_support": {
+        "ACL_PRIV_ESC": 22,
+        "ASREP_ROASTING": 3,
+        "BENIGN": 22,
+        "KERBEROASTING": 21,
+        "LDAP_ENUM": 16,
+        "NMAP_RECON": 7,
+        "PASSWORD_SPRAY": 6,
+        "SMB_ENUM": 6
+      }
+    },
+    "purged": {
+      "rows": 16
+    }
+  },
+  "test": {
+    "accuracy": 0.33980582524271846,
+    "balanced_accuracy": 0.329207251082251,
+    "macro_f1": 0.2914066257816258,
+    "weighted_f1": 0.3459259726250017,
+    "matthews_correlation": 0.24213328977320178,
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        1,
+        3,
+        9,
+        6
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        15,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        8,
+        0,
+        0,
+        5,
+        4
+      ],
+      [
+        6,
+        0,
+        5,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        4
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "ACL_PRIV_ESC",
+      "ASREP_ROASTING",
+      "BENIGN",
+      "KERBEROASTING",
+      "LDAP_ENUM",
+      "NMAP_RECON",
+      "PASSWORD_SPRAY",
+      "SMB_ENUM"
+    ],
+    "classification_report": {
+      "ACL_PRIV_ESC": {
+        "precision": 0.21428571428571427,
+        "recall": 0.13636363636363635,
+        "f1-score": 0.16666666666666666,
+        "support": 22.0
+      },
+      "ASREP_ROASTING": {
+        "precision": 0.25,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.2857142857142857,
+        "support": 3.0
+      },
+      "BENIGN": {
+        "precision": 0.5769230769230769,
+        "recall": 0.6818181818181818,
+        "f1-score": 0.625,
+        "support": 22.0
+      },
+      "KERBEROASTING": {
+        "precision": 0.8888888888888888,
+        "recall": 0.38095238095238093,
+        "f1-score": 0.5333333333333333,
+        "support": 21.0
+      },
+      "LDAP_ENUM": {
+        "precision": 0.25,
+        "recall": 0.125,
+        "f1-score": 0.16666666666666666,
+        "support": 16.0
+      },
+      "NMAP_RECON": {
+        "precision": 0.2,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.16666666666666666,
+        "support": 7.0
+      },
+      "PASSWORD_SPRAY": {
+        "precision": 0.0625,
+        "recall": 0.16666666666666666,
+        "f1-score": 0.09090909090909091,
+        "support": 6.0
+      },
+      "SMB_ENUM": {
+        "precision": 0.19047619047619047,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.2962962962962963,
+        "support": 6.0
+      },
+      "accuracy": 0.33980582524271846,
+      "macro avg": {
+        "precision": 0.3291342338217338,
+        "recall": 0.329207251082251,
+        "f1-score": 0.2914066257816258,
+        "support": 103.0
+      },
+      "weighted avg": {
+        "precision": 0.42467104093317687,
+        "recall": 0.33980582524271846,
+        "f1-score": 0.3459259726250017,
+        "support": 103.0
+      }
+    },
+    "support": {
+      "ACL_PRIV_ESC": 22,
+      "ASREP_ROASTING": 3,
+      "BENIGN": 22,
+      "KERBEROASTING": 21,
+      "LDAP_ENUM": 16,
+      "NMAP_RECON": 7,
+      "PASSWORD_SPRAY": 6,
+      "SMB_ENUM": 6
+    }
+  },
+  "versions": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "joblib": "1.5.3"
+  }
+}

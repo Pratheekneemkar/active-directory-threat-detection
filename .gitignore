@@ -218,3 +218,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local lab telemetry and generated artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+ADLab-Telemetry/
+data/
+artifacts/
+*.evtx
+*.etl
+*.pcap
+*.pcapng
+*.docx
+*.pem
+*.key
+.env
+.env.*
+!/.env.example
+reports/**/test_predictions.csv
+reports/**/model.joblib

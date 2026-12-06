@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "label_quality": "capture_period_weak_label",
+  "runs": [
+    {
+      "experiment_id": "B01",
+      "session_id": "B01",
+      "csv": "packet_csv/B01.csv",
+      "label": 0,
+      "attack_type": "BENIGN",
+      "pcapng": "Captures/B01.pcapng"
+    },
+    {
+      "experiment_id": "R01",
+      "session_id": "R01",
+      "csv": "packet_csv/R01.csv",
+      "label": 1,
+      "attack_type": "NMAP_RECON",
+      "pcapng": "Captures/R01.pcapng"
+    },
+    {
+      "experiment_id": "R02",
+      "session_id": "R02",
+      "csv": "packet_csv/R02.csv",
+      "label": 1,
+      "attack_type": "LDAP_ENUM",
+      "pcapng": "Captures/R02.pcapng"
+    },
+    {
+      "experiment_id": "R03",
+      "session_id": "R03",
+      "csv": "packet_csv/R03.csv",
+      "label": 1,
+      "attack_type": "SMB_ENUM",
+      "pcapng": "Captures/R03.pcapng"
+    },
+    {
+      "experiment_id": "P01",
+      "session_id": "P01",
+      "csv": "packet_csv/P01.csv",
+      "label": 1,
+      "attack_type": "PASSWORD_SPRAY",
+      "pcapng": "Captures/P01/P01.pcapng"
+    },
+    {
+      "experiment_id": "P02",
+      "session_id": "P02",
+      "csv": "packet_csv/P02.csv",
+      "label": 1,
+      "attack_type": "KERBEROASTING",
+      "pcapng": "Captures/P02/P02.pcapng"
+    },
+    {
+      "experiment_id": "P03",
+      "session_id": "P03",
+      "csv": "packet_csv/P03.csv",
+      "label": 1,
+      "attack_type": "ASREP_ROASTING",
+      "pcapng": "Captures/P03/P03.pcapng"
+    },
+    {
+      "experiment_id": "E01",
+      "session_id": "E01",
+      "csv": "packet_csv/E01.csv",
+      "label": 1,
+      "attack_type": "ACL_PRIV_ESC",
+      "pcapng": "Captures/E01/E01.pcapng"
+    }
+  ],
+  "excluded": [
+    {
+      "experiment_id": "R04",
+      "reason": "ETL only; no packet CSV or completed scenario labels"
+    },
+    {
+      "file": "packet_csv/ADLab_packet_dataset.csv",
+      "reason": "Duplicate merged representation of the eight per-run CSVs; never concatenate both"
+    }
+  ]
+}

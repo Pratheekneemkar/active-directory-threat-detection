@@ -1,0 +1,138 @@
+{
+  "task": "binary",
+  "selected_model": "random_forest_depthNone_leaf4",
+  "selection_metric": "validation_macro_f1",
+  "selection_score": 0.7914366335418968,
+  "selection_tie_break": "first candidate in the fixed candidate list",
+  "seed": 42,
+  "feature_columns": [
+    "f_packet_count",
+    "f_byte_count",
+    "f_packets_per_second",
+    "f_bytes_per_second",
+    "f_length_mean",
+    "f_length_std",
+    "f_length_max",
+    "f_iat_mean",
+    "f_iat_std",
+    "f_tcp_count",
+    "f_udp_count",
+    "f_icmp_count",
+    "f_unique_source_count",
+    "f_unique_destination_count",
+    "f_unique_destination_ports",
+    "f_unique_dns_queries",
+    "f_tcp_syn_count",
+    "f_tcp_ack_count",
+    "f_tcp_rst_count",
+    "f_tcp_fin_count",
+    "f_tcp_psh_count",
+    "f_tcp_syn_without_ack_count",
+    "f_dns_port_count",
+    "f_kerberos_port_count",
+    "f_ldap_port_count",
+    "f_smb_port_count",
+    "f_rpc_port_count",
+    "f_http_port_count",
+    "f_dns_decoded_count",
+    "f_kerberos_decoded_count",
+    "f_ldap_decoded_count",
+    "f_smb2_decoded_count"
+  ],
+  "feature_count": 32,
+  "evaluation": "purged chronological 60/20/20 within each session",
+  "gap_windows": 1,
+  "limitation": "Exploratory within-capture temporal evaluation. Capture windows have weak scenario labels, including background traffic. The same recording session appears in training, validation and test; these results do not establish generalization to independent sessions, hosts, users or environments. Collect multiple independent benign and attack runs before making detection claims.",
+  "final_model_fit": "train plus validation; purge and test rows excluded",
+  "final_model_fit_rows": 418,
+  "splits": {
+    "train": {
+      "rows": 318,
+      "class_support": {
+        "0": 67,
+        "1": 251
+      }
+    },
+    "validation": {
+      "rows": 100,
+      "class_support": {
+        "0": 21,
+        "1": 79
+      }
+    },
+    "test": {
+      "rows": 103,
+      "class_support": {
+        "0": 22,
+        "1": 81
+      }
+    },
+    "purged": {
+      "rows": 16
+    }
+  },
+  "test": {
+    "accuracy": 0.7864077669902912,
+    "balanced_accuracy": 0.797979797979798,
+    "macro_f1": 0.7360205032618825,
+    "weighted_f1": 0.8020838045946851,
+    "matthews_correlation": 0.5122500567194462,
+    "confusion_matrix": [
+      [
+        18,
+        4
+      ],
+      [
+        18,
+        63
+      ]
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.5,
+        "recall": 0.8181818181818182,
+        "f1-score": 0.6206896551724138,
+        "support": 22.0
+      },
+      "1": {
+        "precision": 0.9402985074626866,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.8513513513513513,
+        "support": 81.0
+      },
+      "accuracy": 0.7864077669902912,
+      "macro avg": {
+        "precision": 0.7201492537313433,
+        "recall": 0.797979797979798,
+        "f1-score": 0.7360205032618825,
+        "support": 103.0
+      },
+      "weighted avg": {
+        "precision": 0.8462541660628894,
+        "recall": 0.7864077669902912,
+        "f1-score": 0.8020838045946851,
+        "support": 103.0
+      }
+    },
+    "support": {
+      "0": 22,
+      "1": 81
+    },
+    "false_positive_rate": 0.18181818181818182,
+    "attack_recall": 0.7777777777777778,
+    "roc_auc": 0.888327721661055,
+    "average_precision": 0.9673074861043938,
+    "decision_threshold": 0.5
+  },
+  "versions": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "joblib": "1.5.3"
+  }
+}

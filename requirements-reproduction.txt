@@ -1,0 +1,12 @@
+# Versions used for the included run on Python 3.14; install the project separately.
+numpy==2.5.1
+pandas==3.0.3
+scikit-learn==1.9.0
+joblib==1.5.3
+scipy==1.18.0
+threadpoolctl==3.6.0
+narwhals==2.24.0
+python-evtx==0.8.1
+hexdump==3.3
+python-dateutil==2.9.0.post0
+six==1.17.0

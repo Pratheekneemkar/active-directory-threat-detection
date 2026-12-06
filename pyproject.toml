@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adlab-ml"
+version = "0.1.0"
+description = "Reproducible defensive machine learning for Active Directory lab telemetry"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<4",
+  "scikit-learn>=1.5,<2",
+  "joblib>=1.4,<2",
+]
+
+[project.optional-dependencies]
+events = ["python-evtx>=0.8,<1"]
+
+[project.scripts]
+adlab = "adlab_ml.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

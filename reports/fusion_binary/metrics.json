@@ -1,0 +1,165 @@
+{
+  "task": "binary",
+  "selected_model": "random_forest_depthNone_leaf4",
+  "selection_metric": "validation_macro_f1",
+  "selection_score": 0.7914366335418968,
+  "selection_tie_break": "first candidate in the fixed candidate list",
+  "seed": 42,
+  "feature_columns": [
+    "f_packet_count",
+    "f_byte_count",
+    "f_packets_per_second",
+    "f_bytes_per_second",
+    "f_length_mean",
+    "f_length_std",
+    "f_length_max",
+    "f_iat_mean",
+    "f_iat_std",
+    "f_tcp_count",
+    "f_udp_count",
+    "f_icmp_count",
+    "f_unique_source_count",
+    "f_unique_destination_count",
+    "f_unique_destination_ports",
+    "f_unique_dns_queries",
+    "f_tcp_syn_count",
+    "f_tcp_ack_count",
+    "f_tcp_rst_count",
+    "f_tcp_fin_count",
+    "f_tcp_psh_count",
+    "f_tcp_syn_without_ack_count",
+    "f_dns_port_count",
+    "f_kerberos_port_count",
+    "f_ldap_port_count",
+    "f_smb_port_count",
+    "f_rpc_port_count",
+    "f_http_port_count",
+    "f_dns_decoded_count",
+    "f_kerberos_decoded_count",
+    "f_ldap_decoded_count",
+    "f_smb2_decoded_count",
+    "f_evtx_security_4624",
+    "f_evtx_security_4625",
+    "f_evtx_security_4634",
+    "f_evtx_security_4672",
+    "f_evtx_security_4720",
+    "f_evtx_security_4724",
+    "f_evtx_security_4728",
+    "f_evtx_security_4732",
+    "f_evtx_security_4738",
+    "f_evtx_security_4768",
+    "f_evtx_security_4769",
+    "f_evtx_security_4771",
+    "f_evtx_security_4776",
+    "f_evtx_security_4662",
+    "f_evtx_security_5136",
+    "f_evtx_security_5140",
+    "f_evtx_security_5145",
+    "f_evtx_security_5156",
+    "f_evtx_sysmon_1",
+    "f_evtx_sysmon_3",
+    "f_evtx_sysmon_5",
+    "f_evtx_sysmon_7",
+    "f_evtx_sysmon_10",
+    "f_evtx_sysmon_11",
+    "f_evtx_sysmon_22",
+    "f_evtx_powershell_4103",
+    "f_evtx_powershell_4104"
+  ],
+  "feature_count": 59,
+  "evaluation": "purged chronological 60/20/20 within each session",
+  "gap_windows": 1,
+  "limitation": "Exploratory within-capture temporal evaluation. Capture windows have weak scenario labels, including background traffic. The same recording session appears in training, validation and test; these results do not establish generalization to independent sessions, hosts, users or environments. Collect multiple independent benign and attack runs before making detection claims.",
+  "final_model_fit": "train plus validation; purge and test rows excluded",
+  "final_model_fit_rows": 418,
+  "splits": {
+    "train": {
+      "rows": 318,
+      "class_support": {
+        "0": 67,
+        "1": 251
+      }
+    },
+    "validation": {
+      "rows": 100,
+      "class_support": {
+        "0": 21,
+        "1": 79
+      }
+    },
+    "test": {
+      "rows": 103,
+      "class_support": {
+        "0": 22,
+        "1": 81
+      }
+    },
+    "purged": {
+      "rows": 16
+    }
+  },
+  "test": {
+    "accuracy": 0.8252427184466019,
+    "balanced_accuracy": 0.8392255892255892,
+    "macro_f1": 0.7792857142857144,
+    "weighted_f1": 0.8369764216366159,
+    "matthews_correlation": 0.5913007735084526,
+    "confusion_matrix": [
+      [
+        19,
+        3
+      ],
+      [
+        15,
+        66
+      ]
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.5588235294117647,
+        "recall": 0.8636363636363636,
+        "f1-score": 0.6785714285714286,
+        "support": 22.0
+      },
+      "1": {
+        "precision": 0.9565217391304348,
+        "recall": 0.8148148148148148,
+        "f1-score": 0.88,
+        "support": 81.0
+      },
+      "accuracy": 0.8252427184466019,
+      "macro avg": {
+        "precision": 0.7576726342710998,
+        "recall": 0.8392255892255892,
+        "f1-score": 0.7792857142857144,
+        "support": 103.0
+      },
+      "weighted avg": {
+        "precision": 0.8715764904526606,
+        "recall": 0.8252427184466019,
+        "f1-score": 0.8369764216366159,
+        "support": 103.0
+      }
+    },
+    "support": {
+      "0": 22,
+      "1": 81
+    },
+    "false_positive_rate": 0.13636363636363635,
+    "attack_recall": 0.8148148148148148,
+    "roc_auc": 0.8703703703703703,
+    "average_precision": 0.9634183826994666,
+    "decision_threshold": 0.5
+  },
+  "versions": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "joblib": "1.5.3"
+  }
+}
